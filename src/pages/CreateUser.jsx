@@ -1,27 +1,21 @@
 import { useState } from "react"
-import { useUsers } from "../hooks/useUsers"
 
-export default function CreateUser() {
-  const { addUser } = useUsers()
-
+function CreateUser({ addUser }) {
   const [form, setForm] = useState({
     nombre: "",
     email: ""
   })
-
-  const handleChange = (e) => {
+    const handleChange = (e) => {
     setForm({
       ...form,
       [e.target.name]: e.target.value
     })
   }
-
-  const handleSubmit = (e) => {
+    const handleSubmit = (e) => {
     e.preventDefault()
     addUser(form)
   }
-
-  return (
+    return (
     <div>
       <h2>Crear usuario</h2>
       <form onSubmit={handleSubmit}>
@@ -42,4 +36,5 @@ export default function CreateUser() {
     </div>
   )
 }
-``
+
+export default CreateUser
